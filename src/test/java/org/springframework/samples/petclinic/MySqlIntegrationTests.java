@@ -47,6 +47,7 @@ class MySqlIntegrationTests {
 
 	@ServiceConnection
 	@Container
+	@SuppressWarnings("deprecation")
 	static MySQLContainer<?> container = new MySQLContainer<>(DockerImageName.parse("mysql:9.2"));
 
 	@LocalServerPort
@@ -60,8 +61,9 @@ class MySqlIntegrationTests {
 
 	@Test
 	void testFindAll() {
+		var allVets = vets.findAll();
 		vets.findAll();
-		vets.findAll(); // served from cache
+		assertThat(allVets).isNotEmpty();
 	}
 
 	@Test

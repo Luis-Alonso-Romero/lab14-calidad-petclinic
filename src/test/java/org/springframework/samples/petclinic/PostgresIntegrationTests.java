@@ -80,8 +80,9 @@ public class PostgresIntegrationTests {
 
 	@Test
 	void testFindAll() throws Exception {
+		var allVets = vets.findAll();
 		vets.findAll();
-		vets.findAll(); // served from cache
+		assertThat(allVets).isNotEmpty();
 	}
 
 	@Test

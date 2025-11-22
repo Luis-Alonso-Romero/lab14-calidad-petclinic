@@ -45,8 +45,9 @@ public class PetClinicIntegrationTests {
 
 	@Test
 	void testFindAll() {
+		var list = vets.findAll();
 		vets.findAll();
-		vets.findAll(); // served from cache
+		assertThat(list).isNotEmpty();
 	}
 
 	@Test

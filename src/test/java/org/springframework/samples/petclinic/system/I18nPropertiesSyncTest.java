@@ -37,7 +37,7 @@ public class I18nPropertiesSyncTest {
 	private static final Pattern HAS_TH_TEXT_ATTRIBUTE = Pattern.compile("th:(u)?text\\s*=\\s*\"[^\"]+\"");
 
 	@Test
-	public void checkNonInternationalizedStrings() throws IOException {
+	void checkNonInternationalizedStrings() throws IOException {
 		Path root = Paths.get("src/main");
 		List<Path> files;
 
@@ -83,7 +83,7 @@ public class I18nPropertiesSyncTest {
 	}
 
 	@Test
-	public void checkI18nPropertyFilesAreInSync() throws IOException {
+	void checkI18nPropertyFilesAreInSync() throws IOException {
 		List<Path> propertyFiles;
 		try (Stream<Path> stream = Files.walk(Paths.get(I18N_DIR))) {
 			propertyFiles = stream.filter(p -> p.getFileName().toString().startsWith(BASE_NAME))
